@@ -4,6 +4,7 @@ import { INITIAL_PLAYER_STATE, RARITIES } from '../constants';
 import { generateItem } from '../services/GameLogic';
 
 export const useGame = () => {
+    console.log("useGame hook initialized.");
     const [player, setPlayer] = useState<PlayerState>(INITIAL_PLAYER_STATE);
     const [logs, setLogs] = useState<string[]>(['Welcome to the Realm of the Absolute.']);
 

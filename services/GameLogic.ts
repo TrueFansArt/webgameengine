@@ -84,6 +84,7 @@ export const generateItemStats = (rarity: number, type: ItemType): ItemStats => 
 };
 
 export const generateItem = (targetRarity: number | null = null): GameItem => {
+    console.log(`Generating item... Target Rarity: ${targetRarity}`);
     let rarity: RarityId = 0;
 
     if (targetRarity === null) {

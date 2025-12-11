@@ -6,17 +6,25 @@ import { RealmEngine } from './engine/Core';
 import { useGame } from './hooks/useGame';
 
 const App: React.FC = () => {
+    console.log("App component rendering...");
     // Mode State
     const [mode, setMode] = useState<'play' | 'dev'>('play');
+    console.log("Current mode:", mode);
     
     // Game Logic Hook
     // We instantiate it here so state persists if we toggle modes (though currently GameUI re-mounts)
     // To persist state across modes strictly, GameUI structure would handle DevTools overlay differently,
     // but for this structure, the hook instance is tied to App lifecycle.
     const game = useGame();
+    console.log("useGame hook initialized:", game);
     
     // Engine Instance (Singleton-ish for the App lifetime)
-    const engine = useMemo(() => new RealmEngine(), []);
+    const engine = useMemo(() => {
+        console.log("Creating RealmEngine instance...");
+        const instance = new RealmEngine();
+        console.log("RealmEngine instance created:", instance);
+        return instance;
+    }, []);
 
     return (
         <div className="w-screen h-screen relative bg-black overflow-hidden select-none">

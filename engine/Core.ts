@@ -17,6 +17,7 @@ export class RealmEngine {
     private particleSystem: THREE.Points | null = null;
 
     constructor() {
+        console.log("RealmEngine constructor called.");
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color(0x1a1a2e); // Obsidian/Dark Blue base
 
@@ -27,7 +28,9 @@ export class RealmEngine {
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setPixelRatio(window.devicePixelRatio);
         
+        console.log("RealmEngine constructor: Initializing default scene...");
         this.initDefaultScene();
+        console.log("RealmEngine constructor: Default scene initialized.");
     }
 
     private initDefaultScene() {
@@ -105,12 +108,14 @@ export class RealmEngine {
     }
 
     public mount(container: HTMLElement) {
+        console.log("RealmEngine: Mounting to container...", container);
         this.container = container;
         const { width, height } = container.getBoundingClientRect();
         this.renderer.setSize(width, height);
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
         container.appendChild(this.renderer.domElement);
+        console.log("RealmEngine: Renderer DOM element appended to container.");
         this.start();
     }
 
