@@ -1,0 +1,5 @@
+{
+  "name": "Realm of the Absolute - Engine",
+  "description": "A scalable 3D Web RPG Engine featuring Dev and Play modes, inventory management, and modular architecture.",
+  "requestFramePermissions": []
+}
